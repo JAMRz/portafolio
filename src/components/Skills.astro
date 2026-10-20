@@ -1,0 +1,47 @@
+---
+const skillCategories = [
+  {
+    title: 'Backend',
+    skills: ['Node.js', 'Express', 'NestJS', 'REST APIs', 'JavaScript', 'TypeScript',],
+  },
+  {
+    title: 'Frontend',
+    skills: ['HTML5', 'CSS3', 'Astro', 'Tailwind CSS',],
+  },
+  {
+    title: 'Herramientas',
+    skills: ['Git', 'GitHub', 'VS Code', 'npm'],
+  },
+];
+---
+
+<section id="habilidades" class="py-24 sm:py-32">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="reveal">
+      <p class="section-kicker text-sm uppercase mb-3">Stack tecnico</p>
+      <h2 class="text-3xl sm:text-4xl font-bold">Habilidades</h2>
+      <div class="accent-line mt-4"></div>
+    </div>
+
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {skillCategories.map((category, catIndex) => (
+        <div class={`reveal reveal-delay-${catIndex + 1}`}>
+          <div class="stripe-card border border-white/10 p-6 bg-neutral-900/35 h-full card-hover">
+            <h3 class="relative text-lg font-semibold text-neutral-100 mb-5 flex items-center gap-3">
+              <span class="w-2 h-8 bg-gradient-to-b from-teal-300 via-rose-300 to-amber-300"></span>
+              {category.title}
+            </h3>
+
+            <div class="relative flex flex-wrap gap-2">
+              {category.skills.map((skill) => (
+                <span class="px-3 py-1.5 text-sm text-neutral-300 bg-neutral-950/70 border border-white/10 hover:border-teal-300/40 hover:text-white transition-all duration-200">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

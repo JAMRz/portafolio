@@ -1,0 +1,258 @@
+---
+interface Certification {
+  name: string;
+  issuer: string;
+  date: string;
+  image?: string;
+  imageAlt?: string;
+  link?: string;
+  placeholder?: boolean;
+}
+
+const certifications: Certification[] = [
+  {
+    name: "Solana Latam Builders Program",
+    issuer: "WayLearn",
+    date: "Abr 2026",
+    image: "https://i.postimg.cc/GpGNQzpJ/jamr.png",
+    imageAlt: "Solana Builders Program",
+    link: "https://i.postimg.cc/GpGNQzpJ/jamr.png",
+  },
+  {
+    name: "Node.js: De cero a experto",
+    issuer: "Udemy",
+    date: "Sept 2022",
+    image: "https://udemy-certificate.s3.amazonaws.com/image/UC-cba7e72b-976e-46cd-9262-83c9ec6d20fa.jpg?v=1662741273000",
+    imageAlt: "Node.js Certification",
+    link: "https://www.udemy.com/certificate/UC-cba7e72b-976e-46cd-9262-83c9ec6d20fa/",
+  },
+  {
+    name: "TypeScript: Guia completa",
+    issuer: "Udemy",
+    date: "Sept 2022",
+    image: "https://udemy-certificate.s3.amazonaws.com/image/UC-7537e280-ff26-43f5-b3c7-2e3a0815d1f7.jpg?v=1662145456000",
+    imageAlt: "TypeScript Certification",
+    link: "https://www.udemy.com/certificate/UC-7537e280-ff26-43f5-b3c7-2e3a0815d1f7/",
+  },
+  {
+    name: "Principios SOLID y Clean Code",
+    issuer: "Udemy",
+    date: "Ago 2022",
+    image: "https://udemy-certificate.s3.amazonaws.com/image/UC-016737a8-cb88-4509-a5c8-814452d6ed45.jpg?v=1660153434000",
+    imageAlt: "Clean Code Certification",
+    link: "https://www.udemy.com/certificate/UC-016737a8-cb88-4509-a5c8-814452d6ed45/",
+  },
+  {
+    name: "JavaScript Moderno",
+    issuer: "Udemy",
+    date: "Jul 2022",
+    image: "https://udemy-certificate.s3.amazonaws.com/image/UC-28455c26-8422-418d-8560-8c72fda46393.jpg?v=1657229661000",
+    imageAlt: "JavaScript Certification",
+    link: "https://www.udemy.com/certificate/UC-28455c26-8422-418d-8560-8c72fda46393/",
+  },
+  {
+    name: "Python Essentials 1",
+    issuer: "Cisco",
+    date: "Abr 2026",
+    image: "https://images.credly.com/size/340x340/images/68c0b94d-f6ac-40b1-a0e0-921439eb092e/image.png",
+    imageAlt: "Python Certification",
+    link:"https://www.credly.com/badges/34e216e4-9057-4625-b755-af959242c19c/linked_in_profile"
+  },
+];
+
+const monthOrder: Record<string, number> = {
+  ene: 0,
+  feb: 1,
+  mar: 2,
+  abr: 3,
+  may: 4,
+  jun: 5,
+  jul: 6,
+  ago: 7,
+  sep: 8,
+  sept: 8,
+  oct: 9,
+  nov: 10,
+  dic: 11,
+};
+
+function getCertificationDateValue(date: string) {
+  const [month = "", year = "0"] = date.toLowerCase().split(" ");
+  const normalizedMonth = month.replace(".", "");
+
+  return Number(year) * 12 + (monthOrder[normalizedMonth] ?? -1);
+}
+
+const sortedCertifications = [...certifications].sort(
+  (a, b) => getCertificationDateValue(b.date) - getCertificationDateValue(a.date),
+);
+---
+
+<section id="certificaciones" class="py-24 sm:py-32">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="reveal">
+      <p class="section-kicker text-sm uppercase mb-3">Formacion</p>
+      <h2 class="text-3xl sm:text-4xl font-bold">Cursos y certificaciones</h2>
+      <div class="accent-line mt-4"></div>
+    </div>
+
+    <div class="mt-12 grid sm:grid-cols-2 xl:grid-cols-3 gap-6">
+      {sortedCertifications.map((cert, index) => (
+        <div class={`reveal reveal-delay-${index + 1}`}>
+          <div
+            class={`group stripe-card border p-5 h-full min-h-[22rem] flex flex-col transition-all duration-500 ${
+              cert.placeholder
+                ? 'border-dashed border-white/15 bg-neutral-900/20'
+                : 'border-white/10 bg-neutral-900/45 card-hover'
+            }`}
+          >
+            <div class="relative mb-5 aspect-[16/10] rounded border border-white/10 bg-neutral-950/80 overflow-hidden p-2">
+              {cert.image ? (
+                <button
+                  type="button"
+                  class="js-cert-image-trigger relative h-full w-full rounded-sm bg-white/95 shadow-[0_12px_30px_rgba(0,0,0,0.28)] overflow-hidden cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-300"
+                  data-image={cert.image}
+                  data-alt={cert.imageAlt ?? `Certificado ${cert.name}`}
+                  data-title={cert.name}
+                  aria-label={`Ampliar certificado ${cert.name}`}
+                >
+                  <img
+                    src={cert.image}
+                    alt={cert.imageAlt ?? `Certificado ${cert.name}`}
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    class="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </button>
+              ) : (
+                <div class="h-full w-full rounded-sm bg-neutral-900/80 flex items-center justify-center">
+                  <svg class="w-8 h-8 text-teal-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138z" />
+                  </svg>
+                </div>
+              )}
+            </div>
+
+            <div class="relative flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-base font-semibold leading-snug text-neutral-100">
+                  {cert.name}
+                </h3>
+                <p class="mt-2 text-sm text-neutral-400">{cert.issuer}</p>
+              </div>
+              <p class="shrink-0 rounded border border-white/10 bg-neutral-950/60 px-2 py-1 text-[0.65rem] uppercase tracking-[0.12em] text-neutral-500">
+                {cert.date}
+              </p>
+            </div>
+
+            {cert.link && (
+              <a
+                href={cert.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="relative mt-auto pt-4 border-t border-white/10 text-neutral-500 hover:text-white transition-colors duration-200 flex items-center gap-2 text-sm"
+                aria-label={`Ver certificado ${cert.name}`}
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+                Ver certificado
+              </a>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div
+    id="certification-lightbox"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-neutral-950/90 p-4 backdrop-blur-sm"
+    aria-hidden="true"
+  >
+    <button
+      type="button"
+      class="js-cert-lightbox-backdrop absolute inset-0 cursor-zoom-out"
+      aria-label="Cerrar imagen ampliada"
+    ></button>
+
+    <div
+      class="relative z-10 w-full max-w-5xl rounded border border-white/10 bg-neutral-950 p-3 shadow-[0_30px_90px_rgba(0,0,0,0.55)]"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="certification-lightbox-title"
+    >
+      <div class="mb-3 flex items-center justify-between gap-4">
+        <p id="certification-lightbox-title" class="text-sm font-medium text-neutral-200"></p>
+        <button
+          type="button"
+          class="js-cert-lightbox-close inline-flex h-9 w-9 shrink-0 items-center justify-center rounded border border-white/10 bg-white/5 text-neutral-300 transition-colors hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-300"
+          aria-label="Cerrar imagen ampliada"
+        >
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="max-h-[78vh] overflow-hidden rounded-sm bg-white">
+        <img
+          id="certification-lightbox-image"
+          src=""
+          alt=""
+          class="h-full max-h-[78vh] w-full object-contain"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function setupCertificationLightbox() {
+    const lightbox = document.querySelector<HTMLElement>('#certification-lightbox');
+    const image = document.querySelector<HTMLImageElement>('#certification-lightbox-image');
+    const title = document.querySelector<HTMLElement>('#certification-lightbox-title');
+    const triggers = document.querySelectorAll<HTMLButtonElement>('.js-cert-image-trigger');
+    const closeButtons = document.querySelectorAll<HTMLButtonElement>(
+      '.js-cert-lightbox-close, .js-cert-lightbox-backdrop',
+    );
+
+    if (!lightbox || !image || !title) return;
+
+    const openLightbox = (trigger: HTMLButtonElement) => {
+      image.src = trigger.dataset.image ?? '';
+      image.alt = trigger.dataset.alt ?? '';
+      title.textContent = trigger.dataset.title ?? 'Certificado';
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeLightbox = () => {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      lightbox.setAttribute('aria-hidden', 'true');
+      image.src = '';
+      image.alt = '';
+      document.body.style.overflow = '';
+    };
+
+    triggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => openLightbox(trigger));
+    });
+
+    closeButtons.forEach((button) => {
+      button.addEventListener('click', closeLightbox);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+        closeLightbox();
+      }
+    });
+  }
+
+  document.addEventListener('astro:page-load', setupCertificationLightbox);
+  setupCertificationLightbox();
+</script>
